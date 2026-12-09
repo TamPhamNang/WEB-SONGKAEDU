@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Song Ka Edu – Quản lý học sinh và giáo viên</title>
+<meta name="claude:search" content="Bản mẫu giao diện website quản lý học sinh và giáo viên của Trung tâm Ngoại ngữ Song Ka Edu. Trang đầu là đăng nhập, sau đó là giao diện riêng cho quản trị viên, giáo viên, học sinh. Màu chủ đạo đỏ rượu vang, bố cục thanh bên cùng bảng dữ liệu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#351c22;--mute:#70565d;--paper:#faf6f6;--card:#fff;--line:#eadde0;--teal:#9f263b;--teal-d:#721b30;--sun:#f5d8df;--red:#c8372d;--green:#1f8a4c;--tint:#f7e9ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f6e9ec;--mute:#c4a6ad;--paper:#1c1114;--card:#2a191e;--line:#43292f;--teal:#c44961;--teal-d:#f0b4bf;--tint:#3a1d25}}
+:root[data-theme="dark"]{--ink:#f6e9ec;--mute:#c4a6ad;--paper:#1c1114;--card:#2a191e;--line:#43292f;--teal:#c44961;--teal-d:#f0b4bf;--tint:#3a1d25}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 'Be Vietnam Pro',system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #327baf;outline-offset:2px}
+h1,h2,h3{line-height:1.2;margin:0}
+.btn{display:inline-block;border:0;border-radius:6px;padding:.55rem 1.1rem;font-weight:600;cursor:pointer;background:var(--teal);color:#fff}
+.btn.sun{background:var(--sun);color:#721b30}.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}.btn.sm{padding:.3rem .7rem;font-size:13px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;grid-template-columns:1fr 1fr}
+.form .full{grid-column:1/-1}
+label{font-size:13px;font-weight:600;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:.55rem .7rem;border:1.5px solid var(--line);border-radius:6px;background:var(--paper)}
+.brand{font-weight:800;font-size:19px;color:var(--teal-d);display:flex;align-items:center;gap:8px}
+.brand i{width:26px;height:26px;border-radius:50%;background:linear-gradient(90deg,var(--teal) 50%,var(--sun) 50%)}
+/* login */
+.loginpage{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--paper)}
+.lg{width:100%;max-width:960px;display:grid;grid-template-columns:1.1fr .9fr;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.cover{padding:44px 40px;color:#fff;background:linear-gradient(135deg,#8e2438 0%,#a84459 56%,#b85d6f 100%);display:flex;flex-direction:column;gap:14px}
+.cover .brand{color:#fff}
+.cover h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.5px;margin-top:auto}
+.cover p{color:#f6dfe1;margin:0;max-width:40ch}
+.cover ul{margin:8px 0 0;padding-left:18px;color:#f6dfe1}
+.lf{padding:44px 36px}
+.lf h2{font-size:26px;margin-bottom:6px}
+.lf form>div{margin-top:14px}
+.lf .btn{width:100%;padding:.75rem}
+.demo{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.demo .tools{margin:8px 0 0}
+/* app */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--ink);color:#ecd9dd;padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+:root:not([data-theme="light"]) .side{background:#150b0e}
+.side .brand{color:#fff;padding:0 10px 14px}
+.side .role{font-size:12px;color:#c9a6ae;padding:6px 10px}
+.side a{display:block;padding:9px 12px;border-radius:6px;margin-bottom:2px;color:#ecd9dd}
+.side a:hover{background:rgba(255,255,255,.08)}
+.side a.on{background:var(--teal);color:#fff;font-weight:600}
+.main{min-width:0}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 28px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .sp{flex:1}.av{width:34px;height:34px;border-radius:50%;background:var(--sun);color:#721b30;display:grid;place-items:center;font-weight:800}
+.content{padding:26px 28px 60px}
+.content>h1{font-size:24px;margin-bottom:4px}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.stat b{font-size:26px;display:block;color:var(--teal-d)}.stat span{color:var(--mute);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:18px}
+.panel h3{font-size:16px;margin-bottom:12px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools input,.tools select{width:auto;min-width:180px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--tint);font-weight:600;color:var(--teal-d)}
+.tag{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--tint);color:var(--teal-d)}
+.tag.r{background:#f9dedb;color:#8e211a}.tag.y{background:#fbefc2;color:#6b5000}.tag.g{background:#d8f0e1;color:#14663a}
+:root:not([data-theme="light"]) .tag.r{background:#4a1c18;color:#f3a29b}
+.cols{display:grid;gap:18px;grid-template-columns:1.4fr 1fr}
+.week{display:grid;grid-template-columns:70px repeat(6,minmax(110px,1fr));gap:6px;overflow-x:auto;font-size:13px}
+.week .h{font-weight:600;color:var(--teal-d);padding:6px}
+.week .ca{color:var(--mute);padding:6px}
+.week .c{min-height:62px;border-radius:6px;background:var(--paper);border:1px dashed var(--line);padding:6px}
+.week .c.has{background:var(--tint);border:1px solid var(--teal);border-style:solid}
+.week .c small{display:block;color:var(--mute)}
+.note{color:var(--mute);font-size:13px}
+td input[type=number]{width:74px}
+@media(max-width:820px){
+.lg,.cols,.form{grid-template-columns:1fr}
+.cover{padding:28px 24px}.lf{padding:28px 24px}
+.app{grid-template-columns:1fr}
+.side{position:static;height:auto;display:flex;gap:6px;overflow-x:auto;padding:10px}
+.side .brand,.side .role{display:none}.side a{white-space:nowrap;margin:0}
+.content,.bar{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:filter .15s}.btn:hover{filter:brightness(1.08)}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const ROLES={admin:'Quản trị viên',giaovien:'Giáo viên',hocsinh:'Học sinh'};
+const NAME={admin:'Trần Quốc Bảo',giaovien:'Phạm Minh Châu',hocsinh:'Nguyễn Gia Linh'};
+const MENU={
+admin:[['admin-tongquan','Tổng quan'],['admin-hoso','Hồ sơ học sinh & giáo viên'],['admin-khoahoc','Khóa học & phòng học'],['admin-lop','Lớp học'],['admin-dangky','Xếp lớp & đề nghị'],['admin-taikhoan','Tài khoản & vai trò'],['admin-nhatky','Nhật ký hệ thống'],['admin-xuat','Xuất Excel'],['admin-saoluu','Sao lưu & phục hồi']],
+giaovien:[['giaovien-lich','Lịch dạy & lớp của tôi'],['giaovien-lichhoc','Lập lịch & đổi lịch'],['giaovien-phudao','Lớp phụ đạo'],['giaovien-diemdanh','Điểm danh'],['giaovien-diem','Kết quả học tập'],['giaovien-baigiang','Bài giảng & bài tập']],
+hocsinh:[['hocsinh-tongquan','Tổng quan'],['hocsinh-lich','Lịch học'],['hocsinh-ketqua','Điểm danh & điểm'],['hocsinh-baigiang','Bài giảng & nộp bài'],['hocsinh-denghi','Gửi đề nghị']]};
+const tag=(t,c='')=>`<span class="tag ${c}">${t}</span>`;
+const table=(h,rows)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const stats=a=>`<div class="stats">${a.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+const panel=(t,b)=>`<div class="panel"><h3>${t}</h3>${b}</div>`;
+const head=(t,s)=>`<h1>${t}</h1><p class="note">${s||''}</p>`;
+const tools=(btn)=>`<div class="tools"><input placeholder="Tìm kiếm..." aria-label="Tìm kiếm"><select aria-label="Lọc trạng thái"><option>Tất cả trạng thái</option></select><span style="flex:1"></span><button class="btn">${btn}</button></div>`;
+const week=(items)=>{const d=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'],ca=['Ca 1 · 8:00','Ca 2 · 14:00','Ca 3 · 18:00','Ca 4 · 19:45'];
+let h='<div class="week"><div></div>'+d.map(x=>`<div class="h">${x}</div>`).join('');
+ca.forEach((c,i)=>{h+=`<div class="ca">${c}</div>`;d.forEach((_,j)=>{const it=items[j+','+i];h+=it?`<div class="c has"><b>${it[0]}</b><small>${it[1]}</small></div>`:'<div class="c"></div>'})});return h+'</div>'};
+
+const S={
+'admin-tongquan':()=>head('Tổng quan','Hệ thống, hồ sơ và tổ chức lớp học.')+stats([[248,'Tài khoản'],[186,'Học sinh'],[14,'Lớp đang học'],[7,'Việc chờ xử lý']])+'<div class="cols">'+panel('Việc cần làm','<p>• 5 đề nghị chuyển lớp, ngừng học<br>• 1 giáo viên báo nghỉ, cần người dạy thay<br>• 2 lớp chưa đủ sĩ số tối thiểu</p>')+panel('Thao tác gần đây',table(['Thời gian','Hành động'],[['09:12','Khóa tài khoản hs0412'],['08:40','Mở lớp IELTS 5.5 – A3'],['Hôm qua','Sao lưu cơ sở dữ liệu']]))+'</div>',
+'admin-hoso':()=>head('Hồ sơ học sinh & giáo viên','Mã duy nhất. Đối chiếu hồ sơ nghi trùng trước khi tạo mới.')+panel('Học sinh',tools('Thêm học sinh')+table(['Mã','Họ tên','Ngày sinh','Điện thoại','Người liên hệ','Trạng thái'],[['HS-0412','Nguyễn Gia Linh','12/05/2010','0912 345 678','Mẹ – 0903 111 222',tag('Đang học','g')],['HS-0388','Vũ Đức Anh','03/09/2008','0987 654 321','Bố – 0977 222 333',tag('Đang học','g')],['HS-0301','Lê Thảo My','21/01/2005','0935 222 111','—',tag('Ngừng học','y')]]))+panel('Giáo viên',tools('Thêm giáo viên')+table(['Mã','Họ tên','Điện thoại','Chuyên môn','Trạng thái'],[['GV-007','Phạm Minh Châu','0988 111 222','IELTS',tag('Đang dạy','g')],['GV-011','Hoàng Nam','0977 333 444','IELTS, Giao tiếp',tag('Đang dạy','g')]])),
+'admin-khoahoc':()=>head('Khóa học & phòng học','Danh mục dùng chung khi mở lớp và xếp lịch.')+panel('Khóa học',tools('Thêm khóa học')+table(['Mã','Tên khóa','Trình độ','Số buổi','Học phí','Trạng thái'],[['KH-01','IELTS Foundation','5.0 – 5.5',36,'4.500.000',tag('Đang mở','g')],['KH-02','IELTS Intensive','6.5+',48,'6.800.000',tag('Đang mở','g')],['KH-03','Giao tiếp','A2 – B1',30,'3.600.000',tag('Tạm ngưng','y')]]))+panel('Phòng học',tools('Thêm phòng')+table(['Phòng','Sức chứa','Trạng thái'],[['P.201',20,tag('Sẵn sàng','g')],['P.305',15,tag('Sẵn sàng','g')],['P.102',25,tag('Bảo trì','r')]])),
+'admin-lop':()=>head('Lớp học','Mở lớp, phân công giáo viên phụ trách, hủy lớp. Giáo viên sẽ tự lập lịch cho lớp mình.')+panel('Danh sách lớp',tools('Thêm lớp')+table(['Mã lớp','Tên lớp','Khóa học','Giáo viên','Sĩ số','Trạng thái','Thao tác'],[['L-101','IELTS 5.5 – A1','IELTS Foundation','Phạm Minh Châu','12/15',tag('Đang học','g'),'<button class="btn sm ghost">Danh sách lớp</button>'],['L-104','IELTS 5.5 – A3','IELTS Foundation','Hoàng Nam','9/12',tag('Chờ lịch','y'),'<button class="btn sm ghost">Danh sách lớp</button>'],['L-090','Giao tiếp B1','Giao tiếp','Lê Thu Trang','6/15',tag('Chưa đủ sĩ số','r'),'<button class="btn sm ghost">Hủy lớp</button>']]))+panel('Mở lớp mới','<div class="form"><div><label>Khóa học</label><select><option>IELTS Foundation</option></select></div><div><label>Tên lớp</label><input></div><div><label>Sĩ số tối thiểu</label><input type="number" value="8"></div><div><label>Sĩ số tối đa</label><input type="number" value="15"></div><div class="full"><label>Giáo viên phụ trách</label><select><option>Chọn giáo viên</option></select></div><div class="full"><button class="btn">Lưu lớp</button> <span class="note">Lớp chuyển sang “Đang học” khi đủ sĩ số tối thiểu và giáo viên đã lập lịch.</span></div></div>'),
+'admin-dangky':()=>head('Xếp lớp & đề nghị','Thêm học sinh vào lớp, chuyển lớp, xử lý đề nghị.')+'<div class="cols">'+panel('Thêm học sinh vào lớp','<div class="form" style="border:0;padding:0;grid-template-columns:1fr"><div><label>Học sinh</label><select><option>HS-0412 · Nguyễn Gia Linh</option></select></div><div><label>Lớp</label><select><option>L-104 · IELTS 5.5 – A3</option></select></div><div><button class="btn">Thêm vào lớp</button></div><p class="note">Kiểm tra sĩ số, đăng ký trùng và lịch học của học sinh.</p></div>')+panel('Chuyển lớp','<div class="form" style="border:0;padding:0;grid-template-columns:1fr"><div><label>Học sinh</label><select><option>HS-0412 · Nguyễn Gia Linh</option></select></div><div><label>Chuyển sang lớp</label><select><option>L-104 · IELTS 5.5 – A3</option></select></div><div><button class="btn">Chuyển lớp</button></div><p class="note">Giữ lịch sử điểm danh và điểm của lớp cũ.</p></div>')+'</div>'+panel('Đề nghị chờ xử lý',table(['Người gửi','Loại','Chi tiết','Ngày','Xử lý'],[['Nguyễn Gia Linh (HS)','Chuyển lớp','L-101 → L-104','07/12','<button class="btn sm">Duyệt</button> <button class="btn sm ghost">Từ chối</button>'],['Vũ Đức Anh (HS)','Ngừng học','Bận lịch thi','06/12','<button class="btn sm">Duyệt</button> <button class="btn sm ghost">Từ chối</button>'],['Phạm Minh Châu (GV)','Báo nghỉ','Buổi 10/12 · L-101','07/12','<button class="btn sm">Phân người dạy thay</button>']])),
+'admin-taikhoan':()=>head('Tài khoản & vai trò','Tạo, khóa, mở khóa tài khoản và gán vai trò.')+panel('Danh sách tài khoản',tools('Tạo tài khoản')+table(['Tên đăng nhập','Họ tên','Vai trò','Hồ sơ liên kết','Trạng thái','Thao tác'],[['hs0412','Nguyễn Gia Linh','Học sinh','HS-0412',tag('Hoạt động','g'),'<button class="btn sm ghost">Khóa</button> <button class="btn sm ghost">Đổi vai trò</button>'],['gv_chau','Phạm Minh Châu','Giáo viên','GV-007',tag('Hoạt động','g'),'<button class="btn sm ghost">Khóa</button> <button class="btn sm ghost">Đổi vai trò</button>'],['hs0388','Vũ Đức Anh','Học sinh','HS-0388',tag('Bị khóa','r'),'<button class="btn sm">Mở khóa</button>']])),
+'admin-nhatky':()=>head('Nhật ký hệ thống','Lịch sử thao tác quan trọng, không thể sửa.')+panel('Bộ lọc & kết quả','<div class="tools"><input type="date" aria-label="Từ ngày"><input type="date" aria-label="Đến ngày"><select aria-label="Tài khoản"><option>Mọi tài khoản</option></select><button class="btn">Lọc</button></div>'+table(['Thời gian','Tài khoản','Hành động','Đối tượng'],[['08/12 09:12','admin','Khóa tài khoản','hs0412'],['08/12 08:40','admin','Mở lớp','L-104'],['07/12 16:05','admin','Chuyển lớp','HS-0388']])),
+'admin-xuat':()=>head('Xuất Excel','Chọn dữ liệu cần xuất, mỗi mục thành một trang tính (sheet) trong cùng một tệp .xlsx.')+'<div class="cols">'+panel('Dữ liệu cần xuất',table(['','Dữ liệu','Nội dung','Số dòng'],[['<input type="checkbox" checked aria-label="Học sinh">','Học sinh','Mã, họ tên, ngày sinh, liên hệ, trạng thái',186],['<input type="checkbox" checked aria-label="Giáo viên">','Giáo viên','Mã, họ tên, chuyên môn, trạng thái',12],['<input type="checkbox" aria-label="Lớp học">','Lớp học','Lớp, khóa học, giáo viên, sĩ số, trạng thái',14],['<input type="checkbox" aria-label="Đăng ký">','Danh sách học sinh theo lớp','Học sinh theo lớp, ngày hiệu lực',203],['<input type="checkbox" aria-label="Điểm danh">','Điểm danh & chuyên cần','Tỷ lệ chuyên cần theo lớp',1240],['<input type="checkbox" aria-label="Kết quả">','Kết quả học tập','Điểm 4 kỹ năng đã công bố',412]]))+panel('Bộ lọc & xuất','<div class="form" style="border:0;padding:0;grid-template-columns:1fr"><div><label>Lớp</label><select><option>Tất cả lớp</option><option>IELTS 5.5 – A1</option></select></div><div><label>Từ ngày</label><input type="date"></div><div><label>Đến ngày</label><input type="date"></div><div><button class="btn">Xuất tệp Excel</button></div><p class="note">Thao tác xuất được ghi vào nhật ký hệ thống. Bộ lọc áp dụng cho điểm danh và kết quả.</p></div>')+'</div>'+panel('Lịch sử xuất',table(['Thời gian','Dữ liệu','Tệp','Tải lại'],[['08/12 10:05','Học sinh, Giáo viên','songka_20261208.xlsx','<button class="btn sm ghost">Tải xuống</button>'],['01/12 16:20','Điểm danh, Kết quả','chuyencan_L101.xlsx','<button class="btn sm ghost">Tải xuống</button>']])),
+'admin-saoluu':()=>head('Sao lưu & phục hồi')+'<div class="cols">'+panel('Sao lưu','<p>Xuất toàn bộ cơ sở dữ liệu ra tệp .sql để dự phòng.</p><button class="btn">Sao lưu ngay</button>')+panel('Phục hồi','<p>Chọn tệp sao lưu hợp lệ. Dữ liệu hiện tại sẽ bị ghi đè.</p><input type="file" aria-label="Tệp sao lưu"><br><br><button class="btn ghost">Phục hồi dữ liệu</button>')+'</div>'+panel('Các bản sao lưu',table(['Tệp','Ngày','Dung lượng'],[['songka_20261207.sql','07/12/2026','2,4 MB'],['songka_20261130.sql','30/11/2026','2,3 MB']])),
+
+'giaovien-lich':()=>head('Lịch dạy','Các buổi bạn được phân công.')+stats([[3,'Lớp phụ trách'],[5,'Buổi tuần này'],[34,'Học sinh']])+panel('Tuần 08/12 – 13/12',week({'0,2':['IELTS 5.5 – A1','P.201'],'2,2':['IELTS 5.5 – A1','P.201'],'4,0':['IELTS 7.0 – B2','P.305']}))+panel('Lớp của tôi',table(['Lớp','Sĩ số','Trạng thái','Thao tác'],[['IELTS 5.5 – A1','12/15',tag('Đang học','g'),'<button class="btn sm ghost">Danh sách lớp</button> <button class="btn sm ghost">Báo nghỉ</button>'],['IELTS 5.5 – A3','9/12',tag('Chờ lịch','y'),'<button class="btn sm ghost">Danh sách lớp</button>']])),
+'giaovien-lichhoc':()=>head('Lập lịch & đổi lịch','Hệ thống kiểm tra trùng lớp, giáo viên, phòng và học sinh trước khi lưu.')+panel('Lớp IELTS 5.5 – A3 · chưa có lịch','<div class="form"><div><label>Ngày học</label><input type="date"></div><div><label>Phòng</label><select><option>P.201 (20 chỗ)</option></select></div><div><label>Giờ bắt đầu</label><input type="time" value="18:00"></div><div><label>Giờ kết thúc</label><input type="time" value="19:30"></div><div class="full"><button class="btn">Thêm buổi học</button></div></div>')+panel('Lịch hiện tại · tuần 08/12',week({'0,2':['IELTS 5.5 – A1','P.201'],'2,2':['IELTS 5.5 – A1','P.201']})+'<p class="note">Bấm vào buổi học để đổi giờ, đổi phòng hoặc hủy buổi.</p>'),
+'giaovien-phudao':()=>head('Lớp phụ đạo','Mở buổi bổ trợ gắn với lớp chính khóa bạn đang dạy.')+'<div class="cols">'+panel('Thêm lớp phụ đạo','<div class="form" style="border:0;padding:0;grid-template-columns:1fr"><div><label>Lớp chính khóa</label><select><option>IELTS 5.5 – A1</option></select></div><div><label>Tên lớp phụ đạo</label><input placeholder="Ôn Writing Task 1"></div><div><label>Ngày & giờ</label><input type="datetime-local"></div><div><label>Phòng</label><select><option>P.305</option></select></div><div><button class="btn">Tạo lớp phụ đạo</button></div></div>')+panel('Chọn học sinh cần phụ đạo',table(['','Học sinh','Điểm Viết'],[['<input type="checkbox" aria-label="Chọn">','Vũ Đức Anh','4.5'],['<input type="checkbox" aria-label="Chọn">','Nguyễn Gia Linh','5.5'],['<input type="checkbox" aria-label="Chọn">','Đặng Bảo Ngọc','5.0']]))+'</div>',
+'giaovien-diemdanh':()=>head('Điểm danh','IELTS 5.5 – A1 · Thứ 2, 08/12 · 18:00–19:30 · P.201')+panel('Danh sách học sinh có đăng ký hiệu lực',table(['Học sinh','Trạng thái tham gia','Ghi chú'],['Nguyễn Gia Linh','Vũ Đức Anh','Lê Thảo My','Đặng Bảo Ngọc'].map(n=>[n,'<select aria-label="Trạng thái '+n+'" style="width:auto"><option>Có mặt</option><option>Đi muộn</option><option>Vắng có phép</option><option>Vắng không phép</option></select>','<input aria-label="Ghi chú '+n+'">']))+'<div class="tools" style="margin-top:14px"><button class="btn ghost">Lưu nháp</button><button class="btn">Chốt điểm danh</button></div>'),
+'giaovien-diem':()=>{return head('Kết quả học tập','Thang 1.0–9.0. Lưu nháp được thiếu điểm; công bố cần đủ 4 kỹ năng.')+panel('IELTS 5.5 – A1 · Kiểm tra giữa kỳ',table(['Học sinh','Nghe','Nói','Đọc','Viết','Trung bình','Nhận xét'],[['Nguyễn Gia Linh',6.0,5.5,6.5,5.5],['Vũ Đức Anh',5.0,5.0,5.5,'']].map(r=>[r[0],...r.slice(1).map(v=>`<input type="number" min="1" max="9" step="0.5" value="${v}" oninput="avg(this)" aria-label="Điểm">`),'<b class="av2">'+(r[4]===''?'—':((r[1]+r[2]+r[3]+r[4])/4).toFixed(1))+'</b>','<input aria-label="Nhận xét">']))+'<div class="tools" style="margin-top:14px"><button class="btn ghost">Lưu nháp</button><button class="btn sun">Công bố kết quả</button></div>')},
+'giaovien-baigiang':()=>head('Bài giảng & bài tập')+'<div class="cols">'+panel('Gửi bài giảng online','<div class="form" style="border:0;padding:0;grid-template-columns:1fr"><div><label>Buổi học</label><select><option>IELTS 5.5 – A1 · 08/12</option></select></div><div><label>Đường dẫn video / tài liệu</label><input placeholder="https://"></div><div><button class="btn">Gửi bài giảng</button></div></div>')+panel('Bài tập đã nộp',table(['Học sinh','Nộp lúc','Điểm'],[['Nguyễn Gia Linh','07/12 21:10','<input type="number" style="width:70px" aria-label="Điểm">'],['Vũ Đức Anh','—',tag('Chưa nộp','y')]]))+'</div>',
+
+'hocsinh-tongquan':()=>head('Xin chào, Gia Linh','Mã học sinh HS-0412 · Lớp IELTS 5.5 – A1')+stats([['92%','Chuyên cần'],['5.9','Điểm trung bình'],[1,'Bài tập cần nộp']])+'<div class="cols">'+panel('Buổi học sắp tới',table(['Ngày','Giờ','Phòng'],[['Thứ 2, 08/12','18:00','P.201'],['Thứ 4, 10/12','18:00','P.201']]))+panel('Thông báo','<p>• Lịch thi giữa kỳ: 20/12<br>• Bài tập tuần 5 hạn nộp 09/12</p>')+'</div>',
+'hocsinh-lich':()=>head('Lịch học')+panel('Tuần 08/12 – 13/12',week({'0,2':['IELTS 5.5 – A1','P.201'],'2,2':['IELTS 5.5 – A1','P.201']})),
+'hocsinh-ketqua':()=>head('Điểm danh & điểm')+'<div class="cols">'+panel('Điểm danh',table(['Buổi','Trạng thái'],[['01/12',tag('Có mặt','g')],['03/12',tag('Đi muộn','y')],['05/12',tag('Vắng có phép','y')]]))+panel('Điểm đã công bố',table(['Bài','Nghe','Nói','Đọc','Viết','TB'],[['Giữa kỳ',6.0,5.5,6.5,5.5,'<b>5.9</b>']]))+'</div>',
+'hocsinh-denghi':()=>head('Gửi đề nghị','Quản trị viên sẽ xem xét và phản hồi. Bạn không tự sửa đăng ký hay điểm.')+'<div class="cols">'+panel('Đề nghị mới','<div class="form" style="border:0;padding:0;grid-template-columns:1fr"><div><label>Loại đề nghị</label><select><option>Chuyển lớp</option><option>Ngừng học</option></select></div><div><label>Lớp mong muốn</label><select><option>IELTS 5.5 – A3</option></select></div><div><label>Nội dung</label><textarea rows="3"></textarea></div><div><button class="btn">Gửi đề nghị</button></div></div>')+panel('Đề nghị đã gửi',table(['Ngày','Loại','Trạng thái'],[['07/12','Chuyển lớp',tag('Chờ xử lý','y')]]))+'</div>',
+'hocsinh-baigiang':()=>head('Bài giảng & nộp bài')+'<div class="cols">'+panel('Bài giảng đã học',table(['Buổi','Nội dung','Xem'],[['03/12','Reading: True/False/Not Given','<a class="btn sm ghost" href="#hocsinh-baigiang">Mở</a>'],['01/12','Listening: Map labelling','<a class="btn sm ghost" href="#hocsinh-baigiang">Mở</a>']]))+panel('Nộp bài tập','<div class="form" style="border:0;padding:0;grid-template-columns:1fr"><div><label>Buổi học</label><select><option>08/12 · Writing Task 1</option></select></div><div><label>Tệp bài làm (PDF, DOCX, tối đa 5 MB)</label><input type="file"></div><div><button class="btn">Nộp bài</button></div></div>')+'</div>'
+};
+function avg(el){const r=el.closest('tr'),v=[...r.querySelectorAll('input[type=number]')].map(x=>parseFloat(x.value));r.querySelector('.av2').textContent=v.some(isNaN)?'—':(v.reduce((a,b)=>a+b)/4).toFixed(1)}
+
+function login(){return `<div class="loginpage"><div class="lg"><div class="cover"><span class="brand"><i></i>Song Ka Edu</span><h1>Quản lý học sinh và giáo viên</h1><p>Trung tâm Ngoại ngữ Song Ka Edu. Đăng nhập bằng tài khoản do quản trị viên cấp.</p><ul><li>Lớp học, lịch học, phòng học</li><li>Điểm danh và kết quả học tập</li><li>Bài giảng và bài tập</li></ul></div><div class="lf"><h2>Đăng nhập</h2><p class="note">Nhập tên đăng nhập và mật khẩu.</p><form onsubmit="return false"><div><label for="u">Tên đăng nhập</label><input id="u" autocomplete="username"></div><div><label for="pw">Mật khẩu</label><input id="pw" type="password" autocomplete="current-password"></div><div><button class="btn">Đăng nhập</button></div></form><div class="demo"><p class="note" style="margin:0">Bản mẫu: xem giao diện theo vai trò</p><div class="tools">${Object.keys(ROLES).map(r=>`<a class="btn sm ghost" href="#${MENU[r][0][0]}">${ROLES[r]}</a>`).join('')}</div></div></div></div></div>`}
+
+function app(key){const role=key.split('-')[0];
+return `<div class="app"><aside class="side"><a class="brand" href="#login"><i></i>Song Ka Edu</a><div class="role">${ROLES[role]}</div>${MENU[role].map(([k,t])=>`<a href="#${k}" class="${k===key?'on':''}">${t}</a>`).join('')}</aside><div class="main"><div class="bar"><span class="note">${ROLES[role]}</span><span class="sp"></span><span>${NAME[role]}</span><div class="av">${NAME[role].split(' ').pop()[0]}</div><a class="btn sm ghost" href="#login">Đăng xuất</a></div><div class="content">${S[key]()}</div></div></div>`}
+
+function render(){const h=location.hash.slice(1)||'login';const el=document.getElementById('root');
+el.innerHTML=S[h]?app(h):login();window.scrollTo(0,0)}
+addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>

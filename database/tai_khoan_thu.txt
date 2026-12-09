@@ -1,0 +1,62 @@
+Tài khoản dữ liệu chạy thật (tạo bởi database/du_lieu_thuc.php lúc 2026-12-09 09:09:42)
+Mật khẩu chung cho mọi tài khoản dưới đây: 1234
+(Tệp chỉ dùng trên máy phát triển; KHÔNG đưa lên git / máy chủ.)
+
+Quản trị viên: admin
+
+Giáo viên:
+  gv_chau  –  Trần Minh Châu
+  gv_nam  –  Lê Hoàng Nam
+  gv_trang  –  Phạm Thu Trang
+  gv_huy  –  Đỗ Quốc Huy
+  gv_linh  –  Nguyễn Diệu Linh
+  gv_tung  –  Võ Thanh Tùng
+  gv_han  –  Bùi Ngọc Hân
+  gv_bao  –  Hồ Gia Bảo
+
+Học sinh:
+  hs0301  –  Mai Diệu Anh  (L-090)
+  hs0302  –  Lý Hoàng Tùng  (L-090)
+  hs0303  –  Trần Hoàng Vinh  (L-090)
+  hs0304  –  Hoàng Phương Nhi  (L-090)
+  hs0305  –  Đinh Thanh Bình  (L-090)
+  hs0306  –  Hoàng Thanh Đạt  (L-090)
+  hs0307  –  Hoàng Quốc Trung  (L-101)
+  hs0308  –  Vũ Hà Giang  (L-101)
+  hs0309  –  Đặng Minh Nam  (L-101)
+  hs0310  –  Hồ Minh Đạt  (L-101)
+  hs0311  –  Nguyễn Hà Thảo  (L-101)
+  hs0312  –  Dương Tuấn Khang  (L-101)
+  hs0301  –  Mai Diệu Anh  (L-101)
+  hs0302  –  Lý Hoàng Tùng  (L-101)
+  hs0303  –  Trần Hoàng Vinh  (L-101)
+  hs0342  –  Bùi Hoàng Quân  (L-101)
+  hs0313  –  Đinh Nhật Hiếu  (L-102)
+  hs0314  –  Vũ Diệu Ngân  (L-102)
+  hs0315  –  Đỗ Thị Quỳnh  (L-102)
+  hs0316  –  Đặng Minh Sơn  (L-102)
+  hs0317  –  Đặng Tuấn An  (L-201)
+  hs0318  –  Đặng Minh Hạnh  (L-201)
+  hs0319  –  Nguyễn Ngọc Mai  (L-201)
+  hs0320  –  Lý Gia Kiên  (L-201)
+  hs0321  –  Hồ Ngọc Trang  (L-201)
+  hs0322  –  Ngô Khánh Uyên  (L-201)
+  hs0323  –  Ngô Minh Khoa  (L-301)
+  hs0324  –  Dương Hà Linh  (L-301)
+  hs0325  –  Nguyễn Nhật Kiên  (L-301)
+  hs0326  –  Trần Thu Hương  (L-301)
+  hs0327  –  Đinh Thị Lan  (L-401)
+  hs0328  –  Hồ Bảo Oanh  (L-401)
+  hs0329  –  Nguyễn Minh My  (L-401)
+  hs0330  –  Bùi Thu Nhi  (L-401)
+  hs0331  –  Đinh Hà Thảo  (L-401)
+  hs0332  –  Đặng Gia Lâm  (L-401)
+  hs0333  –  Lê Khánh Hân  (L-402)
+  hs0334  –  Phạm Hữu Vinh  (L-402)
+  hs0335  –  Phan Quốc Lâm  (L-402)
+  hs0336  –  Trịnh Thu My  (L-402)
+  hs0337  –  Tạ Thu Yến  (L-402)
+  hs0338  –  Trần Thanh My  (L-103)
+  hs0339  –  Đinh Phương Hân  (L-103)
+  hs0340  –  Phan Minh Giang  (L-103)
+  hs0341  –  Dương Hà Oanh  (L-103)

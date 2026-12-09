@@ -1,0 +1,2 @@
+# Không cho chạy script hay tải trực tiếp; tệp nộp bài được phục vụ qua PHP có kiểm tra quyền.
+Require all denied
